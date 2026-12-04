@@ -33,8 +33,8 @@ try:
     import pgzero.runner
     here = os.path.dirname(os.path.abspath(__file__))
     os.chdir(here)
-    sys.argv = ["pgzrun", os.path.join(here, "game.py")]
-    pgzero.runner.main()
+    sys.argv = ["pgzrun", os.path.join(here, "game.txt")]
+       pgzero.runner.main()
 except SystemExit:
     pass
 except BaseException:
