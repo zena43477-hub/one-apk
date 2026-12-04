@@ -4,6 +4,7 @@ try:
 except ImportError:
     sys.modules["numpy"] = types.ModuleType("numpy")
 
+
 def show_error(text):
     import pygame
     pygame.init()
@@ -29,12 +30,13 @@ def show_error(text):
                 return
         clock.tick(10)
 
+
 try:
     import pgzero.runner
     here = os.path.dirname(os.path.abspath(__file__))
     os.chdir(here)
     sys.argv = ["pgzrun", os.path.join(here, "game.txt")]
-       pgzero.runner.main()
+    pgzero.runner.main()
 except SystemExit:
     pass
 except BaseException:
