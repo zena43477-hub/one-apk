@@ -3,7 +3,7 @@ title = Button Test
 package.name = buttontest
 package.domain = org.test
 source.dir = .
-source.include_exts = py,png,jpg,jpeg,ogg,wav,mp3
+source.include_exts = py,png,jpg,jpeg,ogg,wav,mp3,txt
 version = 0.1
 requirements = python3==3.10.12,hostpython3==3.10.12,pygame,pgzero
 orientation = portrait
