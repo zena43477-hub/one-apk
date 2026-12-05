@@ -1,5 +1,5 @@
 [app]
-title = Button Test
+title = Penguin
 package.name = buttontest
 package.domain = org.test
 source.dir = .
