@@ -24,7 +24,17 @@ jobs:
 
       - name: Build
         shell: bash
-        run: buildozer -v android debug 2>&1 | tee build.log
+        run: |
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          set +e
+          buildozer -v android debug 2>&1 | tee build.log
+          RC=${PIPESTATUS[0]}
+          if [ $RC -ne 0 ] && [ ! -d "$SDK/build-tools" ] && [ -x "$SDK/tools/bin/sdkmanager" ]; then
+            yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "build-tools;34.0.0"
+            buildozer -v android debug 2>&1 | tee -a build.log
+            RC=${PIPESTATUS[0]}
+          fi
+          exit $RC
 
       - name: Show error
         if: failure()
