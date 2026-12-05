@@ -204,6 +204,7 @@ def draw():
             
             ping3m1111sgh.draw()
             k1.draw()
+            n1.draw()
             b1.draw()
             v.draw()
             c.draw()
