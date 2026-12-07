@@ -2,7 +2,6 @@ import pygame
 import datetime
 import time
 import random
-import cv2
 WIDTH = 720
 HEIGHT = 1280
 b = pygame.transform.smoothscale(images.fon, (WIDTH, HEIGHT))
