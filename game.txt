@@ -2,16 +2,34 @@ import pygame
 import datetime
 import time
 import random
+import cv2
 WIDTH = 720
 HEIGHT = 1280
 b = pygame.transform.smoothscale(images.fon, (WIDTH, HEIGHT))
 ping = Actor("ping")
 ping.pos = (360, 750)
 
+import os
+
+FRAME_FPS = 10
+# порядок = как в старом списке videos:
+# video, video2, video3, video4, video5, video7, video8, video8v, video9, video10, video11, video12
+VIDEO_DIRS = ["f61", "f62", "f63", "f64", "f65", "f66",
+              "f69", "f79", "f84", "f91", "f92", "f93"]
+video_files = []
+for _n in VIDEO_DIRS:
+    _d = os.path.join("frames", _n)
+    video_files.append([os.path.join(_d, f) for f in sorted(os.listdir(_d))])
+frame_idx = 0
+frame_timer = 0.0
+TARGET = {0: 1, 1: 0, 2: 2, 3: 4, 4: 5, 5: 3,
+          6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11}
+current_video = 0
+
 tracks = ["h","h1", "h2", "h3"]
 track = 0
 music_on = True
-
+frame = False
 ks = Actor("7")           
 ks.pos = (360, 300)
 mus = Actor("45")           
@@ -108,16 +126,44 @@ ping3m1111sghj.pos = (380, 850)
 pbj = Actor("j7")
 pbj.pos = (180, 600)
 
+pbjd = Actor("x78")
+pbjd.pos = (180, 600)
 
 
+
+def update(delta):
+    global frame, current_video, frame_idx, frame_timer
+
+    if background is not b:
+        return
+
+    target = TARGET.get(t, current_video)
+    if target != current_video:
+        current_video = target
+        frame_idx = 0
+        frame_timer = 0.0
+        frame = None
+
+    frame_timer += delta
+    if frame is None or frame_timer >= 1 / FRAME_FPS:
+        frame_timer = 0.0
+        files = video_files[current_video]
+        img = pygame.image.load(files[frame_idx]).convert()
+        frame = pygame.transform.scale(img, (WIDTH, HEIGHT))
+        frame_idx = (frame_idx + 1) % len(files)
 def draw():
     global g,background,n,j,l,i,t,music_on,track,b
 
 
 
     screen.blit(background, (0, 0)) 
+    
+    if background is b and frame is not None:
+        screen.blit(frame, (0, 0))
+
+    
+    
     if t==12:
-        
         t=0
 
     if t==-1:
@@ -127,6 +173,8 @@ def draw():
     if i==6:
         
         i=0
+
+    
     if t==0 and background is cv:
         pbj.image = "j7"
         pbj.draw()
@@ -136,21 +184,22 @@ def draw():
     if t==1 and background is cv:
         
         pbj.image = "h8"
-        pbj.draw()
+        pbj.draw()        
         b = pygame.transform.smoothscale(images.r66, (WIDTH, HEIGHT))
 
-    
+
     if t==2 and background is cv:
         pbj.image = "h87"
         pbj.draw()
         b = pygame.transform.smoothscale(images.t78, (WIDTH, HEIGHT))
-
+    
     
     if t==3 and background is cv:
         pbj.image = "h99"
         pbj.draw()
         b = pygame.transform.smoothscale(images.t17, (WIDTH, HEIGHT))
-
+        
+    
     
     if t==4 and background is cv:
         pbj.image = "h98"
@@ -433,6 +482,24 @@ def draw():
         fontsize=70,
         color="red"
     )   
+
+
+
+    
+        
+        
+
+    
+
+
+
+
+
+
+
+
+
+
     
 def anim111():
     ping.image = "m"
