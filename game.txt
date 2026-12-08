@@ -11,8 +11,6 @@ ping.pos = (360, 750)
 import os
 
 FRAME_FPS = 10
-# порядок = как в старом списке videos:
-# video, video2, video3, video4, video5, video7, video8, video8v, video9, video10, video11, video12
 VIDEO_DIRS = ["f61", "f62", "f63", "f64", "f65", "f66",
               "f69", "f79", "f84", "f91", "f92", "f93"]
 video_files = []
@@ -22,7 +20,6 @@ for _n in VIDEO_DIRS:
         video_files.append([os.path.join(_d, f) for f in sorted(os.listdir(_d)) if f.endswith(".jpg")])
     except Exception:
         video_files.append([])
-for f in sorted(os.listdir(_d))])
 frame_idx = 0
 frame_timer = 0.0
 TARGET = {0: 1, 1: 0, 2: 2, 3: 4, 4: 5, 5: 3,
@@ -145,7 +142,12 @@ def update(delta):
         current_video = target
         frame_idx = 0
         frame_timer = 0.0
-                files = video_files[current_video]
+        frame = None
+
+    frame_timer += delta
+    if frame is None or frame_timer >= 1 / FRAME_FPS:
+        frame_timer = 0.0
+        files = video_files[current_video]
         if files:
             try:
                 img = pygame.image.load(files[frame_idx % len(files)]).convert()
