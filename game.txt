@@ -15,7 +15,7 @@ VIDEO_DIRS = ["f61", "f62", "f63", "f64", "f65", "f66",
               "f69", "f79", "f84", "f91", "f92", "f93"]
 video_files = []
 for _n in VIDEO_DIRS:
-    _d = os.path.join("frames", _n)
+    _d = os.path.abspath(os.path.join("frames", _n))
     try:
         video_files.append([os.path.join(_d, f) for f in sorted(os.listdir(_d)) if f.endswith(".jpg")])
     except Exception:
