@@ -18,7 +18,11 @@ VIDEO_DIRS = ["f61", "f62", "f63", "f64", "f65", "f66",
 video_files = []
 for _n in VIDEO_DIRS:
     _d = os.path.join("frames", _n)
-    video_files.append([os.path.join(_d, f) for f in sorted(os.listdir(_d))])
+    try:
+        video_files.append([os.path.join(_d, f) for f in sorted(os.listdir(_d)) if f.endswith(".jpg")])
+    except Exception:
+        video_files.append([])
+for f in sorted(os.listdir(_d))])
 frame_idx = 0
 frame_timer = 0.0
 TARGET = {0: 1, 1: 0, 2: 2, 3: 4, 4: 5, 5: 3,
@@ -28,7 +32,7 @@ current_video = 0
 tracks = ["h","h1", "h2", "h3"]
 track = 0
 music_on = True
-frame = False
+frame = None
 ks = Actor("7")           
 ks.pos = (360, 300)
 mus = Actor("45")           
@@ -141,15 +145,14 @@ def update(delta):
         current_video = target
         frame_idx = 0
         frame_timer = 0.0
-        frame = None
-
-    frame_timer += delta
-    if frame is None or frame_timer >= 1 / FRAME_FPS:
-        frame_timer = 0.0
-        files = video_files[current_video]
-        img = pygame.image.load(files[frame_idx]).convert()
-        frame = pygame.transform.scale(img, (WIDTH, HEIGHT))
-        frame_idx = (frame_idx + 1) % len(files)
+                files = video_files[current_video]
+        if files:
+            try:
+                img = pygame.image.load(files[frame_idx % len(files)]).convert()
+                frame = pygame.transform.scale(img, (WIDTH, HEIGHT))
+            except Exception:
+                frame = None
+            frame_idx = (frame_idx + 1) % len(files)
 def draw():
     global g,background,n,j,l,i,t,music_on,track,b
 
@@ -443,7 +446,7 @@ def draw():
     if background == b11:
         dr.draw()
         drr.draw()
-        
+        screen.draw.text(str([len(x) for x in video_files]), (10, 1240), fontsize=30, color="yellow")
         
          
     
