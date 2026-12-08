@@ -131,8 +131,10 @@ pbjd.pos = (180, 600)
 
 
 
+last_err = ""
+
 def update(delta):
-    global frame, current_video, frame_idx, frame_timer
+    global frame, current_video, frame_idx, frame_timer, last_err
 
     if background is not b:
         return
@@ -152,16 +154,21 @@ def update(delta):
             try:
                 img = pygame.image.load(files[frame_idx % len(files)]).convert()
                 frame = pygame.transform.scale(img, (WIDTH, HEIGHT))
-            except Exception:
+            except Exception as e:
                 frame = None
+                last_err = repr(e)
             frame_idx = (frame_idx + 1) % len(files)
+        else:
+            last_err = "no files " + str(current_video)
 def draw():
     global g,background,n,j,l,i,t,music_on,track,b
 
 
 
     screen.blit(background, (0, 0)) 
-    
+    if background is b:
+        screen.draw.text(str(current_video) + " " + last_err[:44], (10, 240), fontsize=26, color="yellow")
+        screen.draw.text(last_err[44:88], (10, 270), fontsize=26, color="yellow")
     if background is b and frame is not None:
         screen.blit(frame, (0, 0))
 
