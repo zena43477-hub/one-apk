@@ -1,6 +1,8 @@
 [app]
 title = Penguin
 icon.filename = %(source.dir)s/icon.png
+presplash.filename = %(source.dir)s/presplash.png
+presplash.color = #33B5FF
 package.name = buttontest
 package.domain = org.test
 source.dir = .
