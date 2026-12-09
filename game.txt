@@ -454,9 +454,7 @@ def draw():
     if background == b11:
         dr.draw()
         drr.draw()
-        screen.draw.text(str([len(x) for x in video_files]), (10, 1240), fontsize=30, color="yellow")
-            
-
+        
 
         
         
