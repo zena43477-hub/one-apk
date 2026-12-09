@@ -13,6 +13,9 @@ import os
 FRAME_FPS = 10
 VIDEO_DIRS = ["f61", "f62", "f63", "f64", "f65", "f66",
               "f69", "f79", "f84", "f91", "f92", "f93"]
+SCREEN_DIR = {0: "f61", 1: "f69", 2: "f79", 3: "f84", 4: "f65", 5: "f66",
+              6: "f62", 7: "f63", 8: "f64", 9: "f93", 10: "f92", 11: "f91"}
+TARGET = {k: VIDEO_DIRS.index(v) for k, v in SCREEN_DIR.items()}
 video_files = []
 for _n in VIDEO_DIRS:
     _d = os.path.abspath(os.path.join("frames", _n))
@@ -22,8 +25,7 @@ for _n in VIDEO_DIRS:
         video_files.append([])
 frame_idx = 0
 frame_timer = 0.0
-TARGET = {0: 1, 1: 0, 2: 2, 3: 4, 4: 5, 5: 3,
-          6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11}
+
 current_video = 0
 
 tracks = ["h","h1", "h2", "h3"]
@@ -166,9 +168,6 @@ def draw():
 
 
     screen.blit(background, (0, 0)) 
-    if background is b:
-        screen.draw.text(str(current_video) + " " + last_err[:44], (10, 240), fontsize=26, color="yellow")
-        screen.draw.text(last_err[44:88], (10, 270), fontsize=26, color="yellow")
     if background is b and frame is not None:
         screen.blit(frame, (0, 0))
 
@@ -456,17 +455,7 @@ def draw():
         dr.draw()
         drr.draw()
         screen.draw.text(str([len(x) for x in video_files]), (10, 1240), fontsize=30, color="yellow")
-        
-         
-    
-    
-    #if background is cv and i==1:
-      #  ping3m.image = "bb"
-      #  ffv.draw()
-       # vx.draw()
-      #  vv.draw()
-      #  vvv.draw()
-        
+            
 
 
         
